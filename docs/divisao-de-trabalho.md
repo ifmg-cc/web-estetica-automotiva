@@ -8,6 +8,8 @@ Divisão em cinco frentes complementares, contemplando o site institucional, o a
 
 ## 1. Distribuição das responsabilidades
 
+Cada integrante edita apenas os próprios arquivos e cria arquivos novos na pasta da sua área. Para mudar um arquivo de outra área, avise o responsável antes.
+
 ### Anderson — Arquitetura e infraestrutura
 
 - Configurar GitHub, React, Vite, Tailwind CSS e Shadcn UI
@@ -16,6 +18,21 @@ Divisão em cinco frentes complementares, contemplando o site institucional, o a
 - Criar componentes reutilizáveis
 - Integrar os códigos dos integrantes
 - Configurar hospedagem na Vercel
+
+**Arquivos**
+
+- `src/App.jsx`: componente raiz, que aplica o layout à página
+- `src/main.jsx`: ponto de entrada, que carrega o React no navegador
+- `src/index.css`: tema do site, com cores, fontes e estilos base
+- `src/layouts/header.jsx`: cabeçalho com a marca e o menu
+- `src/layouts/footer.jsx`: rodapé com redes sociais e créditos do IFMG
+- `src/layouts/site-layout.jsx`: junta cabeçalho, conteúdo e rodapé
+- `src/components/`: componentes reutilizáveis, como botões e títulos
+- `public/`: arquivos servidos sem processamento, como o ícone da marca
+- `package.json`: dependências e scripts do projeto
+- `package-lock.json`: versões exatas das dependências
+- `vite.config.js`: configuração do Vite, com os plugins de React e Tailwind
+- `eslint.config.js`: regras de verificação do código
 
 Complexidade: Alta
 
@@ -27,6 +44,12 @@ Complexidade: Alta
 - Implementar animações e transições
 - Adaptar seções para dispositivos móveis
 
+**Arquivos**
+
+- `src/pages/home/home-page.jsx`: monta a página com as seções de todos, na ordem do protótipo
+- `src/pages/home/hero.jsx`: banner principal, com o slogan e o botão de agendar
+- `src/pages/about/about-section.jsx`: seção Sobre Nós, com a história e os diferenciais
+
 Complexidade: Média/alta
 
 ### Pedro Berçam — Catálogo de serviços
@@ -36,6 +59,13 @@ Complexidade: Média/alta
 - Implementar descrições, imagens e ícones
 - Integrar seleção de serviço com agendamento
 - Garantir responsividade do catálogo
+
+**Arquivos**
+
+- `src/pages/services/services-section.jsx`: seção do catálogo, com a grade de cards
+- `src/pages/services/service-card.jsx`: card de um serviço, com preço, duração e botão de agendar
+- `src/pages/services/consulting-card.jsx`: card de consultoria pelo WhatsApp
+- `src/pages/services/services-data.js`: lista e identificadores dos serviços, também usados pelo agendamento
 
 Complexidade: Média/alta
 
@@ -48,6 +78,11 @@ Complexidade: Média/alta
 - Gerar mensagem formatada e redirecionar para WhatsApp
 - Testar fluxo de agendamento
 
+**Arquivos**
+
+- `src/pages/booking/booking-dialog.jsx`: janela de agendamento, com o formulário e o envio para o WhatsApp
+- `src/pages/booking/`: novos arquivos do formulário e da validação
+
 Complexidade: Alta
 
 ### Robson — Localização, contato e presença digital
@@ -59,7 +94,19 @@ Complexidade: Alta
 - Configurar SEO básico
 - Vincular site ao perfil comercial do Google
 
+**Arquivos**
+
+- `src/pages/location/location-section.jsx`: seção de localização, com endereço, mapa e rotas
+- `src/pages/location/address-data.js`: endereço e links do Google Maps
+- `src/pages/contact/contact-section.jsx`: seção de contato, com WhatsApp, Instagram e Facebook
+- `index.html`: título e descrição do site para SEO
+
 Complexidade: Média/alta
+
+### Todos
+
+- `src/assets/`: imagens de cada seção
+- `src/utils/`: funções auxiliares compartilhadas
 
 ## 2. Divisão visual do site
 
@@ -111,63 +158,7 @@ Cada integrante trabalha em sua branch e nos seus componentes. Integrar por pull
     ├── package.json
     └── README.md
 
-### Arquivos de cada integrante
-
-Cada integrante edita apenas os próprios arquivos. Arquivos novos ficam na pasta da sua área.
-
-**Anderson**
-
-- `src/App.jsx`, `src/main.jsx` e `src/index.css`
-- `src/layouts/header.jsx`, `src/layouts/footer.jsx` e `src/layouts/site-layout.jsx`
-- `src/components/`: componentes reutilizáveis, como botões e títulos
-- `index.html`, `public/`, `package.json`, `package-lock.json`, `vite.config.js` e `eslint.config.js`
-
-**Nathan**
-
-- `src/pages/home/home-page.jsx`: monta a página com as seções de todos
-- `src/pages/home/hero.jsx`
-- `src/pages/about/about-section.jsx`
-
-**Pedro Berçam**
-
-- `src/pages/services/services-section.jsx`
-- `src/pages/services/service-card.jsx`
-- `src/pages/services/consulting-card.jsx`
-- `src/pages/services/services-data.js`: lista e identificadores dos serviços, também usados pelo agendamento
-
-**Pedro Henrique**
-
-- `src/pages/booking/booking-dialog.jsx`
-- Novos arquivos do formulário e da validação, em `src/pages/booking/`
-
-**Robson**
-
-- `src/pages/location/location-section.jsx`
-- `src/pages/location/address-data.js`
-- `src/pages/contact/contact-section.jsx`
-- Título e descrição do site para SEO, em `index.html`, combinando com Anderson
-
-**Todos**
-
-- `src/assets/`: imagens de cada seção
-- `src/utils/`: funções auxiliares compartilhadas
-
-Para mudar um arquivo de outra área, avise o responsável antes.
-
-## 4. Cronograma de execução
-
-Proposta original da conversa, com prazo final em 10/12/2026. Datas mantidas para registro histórico; o andamento atual não foi verificado.
-
-| Período    | Atividade                   | Responsável       |
-|------------|-----------------------------|-------------------|
-| 04/12      | Configuração e padronização | Anderson          |
-| 04 a 07/12 | Desenvolvimento individual  | Todos             |
-| 07 a 08/12 | Integração                  | Anderson + equipe |
-| 08 a 09/12 | Testes e correções          | Todos             |
-| 09/12      | Publicação na Vercel        | Anderson          |
-| 10/12      | Entrega e apresentação      | Todos             |
-
-## 5. Checklist de entrega
+## 4. Checklist de entrega
 
 - [ ] Repositório e ambiente configurados — Anderson
 - [ ] Página inicial e Sobre Nós — Nathan
@@ -182,7 +173,7 @@ Proposta original da conversa, com prazo final em 10/12/2026. Datas mantidas par
 - [ ] Publicação na Vercel — Anderson
 - [ ] Demonstração ao cliente e apresentação — Todos
 
-## 6. Resumo da divisão
+## 5. Resumo da divisão
 
 | Integrante     | Responsabilidade principal              |
 |----------------|-----------------------------------------|

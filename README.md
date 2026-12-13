@@ -28,7 +28,7 @@ Abra o endereço exibido pelo Vite no terminal.
 | Pedro Henrique | Sistema de agendamento                  | `feature/agendamento`         | `pages/booking/`                          |
 | Robson         | Localização, contato e presença digital | `feature/localizacao-contato` | `pages/location/`, `pages/contact/`       |
 
-As tarefas de cada integrante, o cronograma e o checklist de entrega estão na [divisão de trabalho](docs/divisao-de-trabalho.md).
+As tarefas e os arquivos de cada integrante e o checklist de entrega estão na [divisão de trabalho](docs/divisao-de-trabalho.md).
 
 ## Onde editar
 
