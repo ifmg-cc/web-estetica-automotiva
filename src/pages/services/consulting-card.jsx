@@ -1,5 +1,5 @@
 import { Headset, MessageCircle } from 'lucide-react'
-import { consultingWhatsappUrl } from './servicesData.js'
+import { consultingWhatsappUrl } from './services-data.js'
 
 export default function ConsultingCard() {
   return (

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import ConsultingCard from './ConsultingCard.jsx'
-import ServiceCard from './ServiceCard.jsx'
-import { announceServiceSelected, services } from './servicesData.js'
+import ConsultingCard from './consulting-card.jsx'
+import ServiceCard from './service-card.jsx'
+import { announceServiceSelected, services } from './services-data.js'
 
 export default function ServicesSection() {
   const [selectedServiceId, setSelectedServiceId] = useState(null)

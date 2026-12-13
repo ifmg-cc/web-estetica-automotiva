@@ -1,4 +1,4 @@
-import { ADDRESS ,FULL_ADDRESS, EMBED_URL, OPEN_URL, DIRECTIONS_URL } from "./addressData"
+import { ADDRESS ,FULL_ADDRESS, EMBED_URL, OPEN_URL, DIRECTIONS_URL } from "./address-data.js"
 
 export default function LocationSection() {
   return (
