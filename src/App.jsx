@@ -1,5 +1,5 @@
-import HomePage from './home/HomePage.jsx'
-import SiteLayout from './layouts/SiteLayout.jsx'
+import HomePage from './home/home-page.jsx'
+import SiteLayout from './layouts/site-layout.jsx'
 
 export default function App() {
   return (

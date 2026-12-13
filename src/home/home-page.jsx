@@ -1,7 +1,7 @@
-import AboutSection from '../about/AboutSection.jsx'
-import Hero from './Hero.jsx'
-import BookingDialog from '../booking/BookingDialog.jsx'
-import ServicesSection from '../services/ServicesSection.jsx'
+import AboutSection from '../about/about-section.jsx'
+import Hero from './hero.jsx'
+import BookingDialog from '../booking/booking-dialog.jsx'
+import ServicesSection from '../services/services-section.jsx'
 
 export default function HomePage() {
   return (

@@ -8,7 +8,7 @@ import {
   Sparkles,
   SprayCan,
 } from 'lucide-react'
-import { serviceWhatsappUrl } from './servicesData.js'
+import { serviceWhatsappUrl } from './services-data.js'
 
 const SERVICE_ICONS = {
   car: Car,
