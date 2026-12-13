@@ -19,20 +19,14 @@ const contacts = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    detail: '(31) 90000-0000',
-    href: 'https://wa.me/5531900000000',
+    detail: '(31) 99923-2165',
+    href: 'https://wa.me/553199232165',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    detail: '@imperial.oficial',
-    href: 'https://www.instagram.com/imperial.oficial',
-  },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    detail: 'facebook.com/imperial.oficial',
-    href: 'https://www.facebook.com/imperial.oficial',
+    detail: '@imperial_.detail',
+    href: 'https://www.instagram.com/imperial_.detail?gwpx=MXV1bW5xc2ZkeXN4bQ==',
   },
 ];
 
