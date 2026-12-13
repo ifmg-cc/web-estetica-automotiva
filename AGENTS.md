@@ -9,10 +9,10 @@ A fonte oficial é [`docs/divisao-de-trabalho.md`](docs/divisao-de-trabalho.md).
 | Integrante     | Área                                    | Branch                        | Pastas                                    |
 |----------------|-----------------------------------------|-------------------------------|-------------------------------------------|
 | Anderson       | Arquitetura e infraestrutura            | `feature/estrutura`           | `components/`, `layouts/`, `App.jsx`, `main.jsx`, `index.css` |
-| Nathan         | Página inicial e institucional          | `feature/institucional`       | `home/`, `about/`                         |
-| Pedro Berçam   | Catálogo de serviços                    | `feature/servicos`            | `services/`                               |
-| Pedro Henrique | Sistema de agendamento                  | `feature/agendamento`         | `booking/`                                |
-| Robson         | Localização, contato e presença digital | `feature/localizacao-contato` | `location/`, `contact/`                   |
+| Nathan         | Página inicial e institucional          | `feature/institucional`       | `pages/home/`, `pages/about/`             |
+| Pedro Berçam   | Catálogo de serviços                    | `feature/servicos`            | `pages/services/`                         |
+| Pedro Henrique | Sistema de agendamento                  | `feature/agendamento`         | `pages/booking/`                          |
+| Robson         | Localização, contato e presença digital | `feature/localizacao-contato` | `pages/location/`, `pages/contact/`       |
 
 ## Arquitetura
 
@@ -22,17 +22,19 @@ Siga a estrutura de pastas definida na divisão de trabalho:
     ├── assets/       # Todos
     ├── components/   # Anderson
     ├── layouts/      # Anderson
-    ├── home/         # Nathan
-    ├── about/        # Nathan
-    ├── services/     # Pedro Berçam
-    ├── booking/      # Pedro Henrique
-    ├── location/     # Robson
-    ├── contact/      # Robson
+    ├── pages/
+    │   ├── home/       # Nathan
+    │   ├── about/      # Nathan
+    │   ├── services/   # Pedro Berçam
+    │   ├── booking/    # Pedro Henrique
+    │   ├── location/   # Robson
+    │   └── contact/    # Robson
     ├── utils/        # Todos
     ├── App.jsx       # Anderson
     ├── main.jsx      # Anderson
     └── index.css     # Anderson
 
+- Cada seção que aparece no site fica em uma subpasta de `pages/`, com os componentes e os dados dela.
 - Cada integrante edita apenas as pastas da sua área.
 - Componentes usados em mais de uma seção ficam em `components/`. Funções auxiliares compartilhadas ficam em `utils/`.
 - Avise o grupo antes de editar arquivos compartilhados, como `App.jsx`, `main.jsx` e `index.css`.

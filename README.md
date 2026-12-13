@@ -23,16 +23,16 @@ Abra o endereço exibido pelo Vite no terminal.
 | Integrante     | Área                                    | Branch                        | Pastas em `src/`                          |
 |----------------|-----------------------------------------|-------------------------------|-------------------------------------------|
 | Anderson       | Arquitetura e infraestrutura            | `feature/estrutura`           | `components/`, `layouts/`, `App.jsx`, `main.jsx`, `index.css` |
-| Nathan         | Página inicial e institucional          | `feature/institucional`       | `home/`, `about/`                         |
-| Pedro Berçam   | Catálogo de serviços                    | `feature/servicos`            | `services/`                               |
-| Pedro Henrique | Sistema de agendamento                  | `feature/agendamento`         | `booking/`                                |
-| Robson         | Localização, contato e presença digital | `feature/localizacao-contato` | `location/`, `contact/`                   |
+| Nathan         | Página inicial e institucional          | `feature/institucional`       | `pages/home/`, `pages/about/`             |
+| Pedro Berçam   | Catálogo de serviços                    | `feature/servicos`            | `pages/services/`                         |
+| Pedro Henrique | Sistema de agendamento                  | `feature/agendamento`         | `pages/booking/`                          |
+| Robson         | Localização, contato e presença digital | `feature/localizacao-contato` | `pages/location/`, `pages/contact/`       |
 
 As tarefas de cada integrante, o cronograma e o checklist de entrega estão na [divisão de trabalho](docs/divisao-de-trabalho.md).
 
 ## Onde editar
 
-A página é montada em [`home-page.jsx`](src/home/home-page.jsx). Cada seção tem sua pasta em `src/`, conforme a tabela acima. O cabeçalho e o rodapé ficam em [`src/layouts/`](src/layouts/).
+A página é montada em [`home-page.jsx`](src/pages/home/home-page.jsx). Cada seção que aparece no site tem sua pasta em [`src/pages/`](src/pages/), conforme a tabela acima. O cabeçalho e o rodapé ficam em [`src/layouts/`](src/layouts/).
 
 Arquivos e pastas usam kebab-case, como `service-card.jsx` e `services-data.js`.
 

@@ -97,12 +97,13 @@ Cada integrante trabalha em sua branch e nos seus componentes. Integrar por pull
     │   ├── assets/       # Todos
     │   ├── components/   # Anderson
     │   ├── layouts/      # Anderson
-    │   ├── home/         # Nathan
-    │   ├── about/        # Nathan
-    │   ├── services/     # Pedro Berçam
-    │   ├── booking/      # Pedro Henrique
-    │   ├── location/     # Robson
-    │   ├── contact/      # Robson
+    │   ├── pages/
+    │   │   ├── home/       # Nathan
+    │   │   ├── about/      # Nathan
+    │   │   ├── services/   # Pedro Berçam
+    │   │   ├── booking/    # Pedro Henrique
+    │   │   ├── location/   # Robson
+    │   │   └── contact/    # Robson
     │   ├── utils/        # Todos
     │   ├── App.jsx       # Anderson
     │   ├── main.jsx      # Anderson
