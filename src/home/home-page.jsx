@@ -2,6 +2,8 @@ import AboutSection from '../about/about-section.jsx'
 import Hero from './hero.jsx'
 import BookingDialog from '../booking/booking-dialog.jsx'
 import ServicesSection from '../services/services-section.jsx'
+import LocationSection from '../location/location-section.jsx'
+import ContactSection from '../contact/contact-section.jsx'
 
 export default function HomePage() {
   return (
@@ -10,6 +12,8 @@ export default function HomePage() {
       <ServicesSection />
       <AboutSection />
       <BookingDialog />
+      <LocationSection />
+      <ContactSection />
     </main>
   )
 }
