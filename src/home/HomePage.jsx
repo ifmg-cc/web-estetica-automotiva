@@ -1,4 +1,4 @@
-import AboutSection from './AboutSection.jsx'
+import AboutSection from '../about/AboutSection.jsx'
 import Hero from './Hero.jsx'
 import BookingDialog from '../booking/BookingDialog.jsx'
 import ServicesSection from '../services/ServicesSection.jsx'

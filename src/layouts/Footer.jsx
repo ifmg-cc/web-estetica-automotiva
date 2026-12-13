@@ -1,5 +1,5 @@
-import ContactSection from "../features/contact/ContactSection";
-import LocationSection from "../features/location/LocationSection";
+import ContactSection from "../contact/ContactSection";
+import LocationSection from "../location/LocationSection";
 
 export default function Footer({ brandName = 'Imperial' }) {
   const year = new Date().getFullYear();
