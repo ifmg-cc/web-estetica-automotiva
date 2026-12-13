@@ -111,6 +111,49 @@ Cada integrante trabalha em sua branch e nos seus componentes. Integrar por pull
     ├── package.json
     └── README.md
 
+### Arquivos de cada integrante
+
+Cada integrante edita apenas os próprios arquivos. Arquivos novos ficam na pasta da sua área.
+
+**Anderson**
+
+- `src/App.jsx`, `src/main.jsx` e `src/index.css`
+- `src/layouts/header.jsx`, `src/layouts/footer.jsx` e `src/layouts/site-layout.jsx`
+- `src/components/`: componentes reutilizáveis, como botões e títulos
+- `index.html`, `public/`, `package.json`, `package-lock.json`, `vite.config.js` e `eslint.config.js`
+
+**Nathan**
+
+- `src/pages/home/home-page.jsx`: monta a página com as seções de todos
+- `src/pages/home/hero.jsx`
+- `src/pages/about/about-section.jsx`
+
+**Pedro Berçam**
+
+- `src/pages/services/services-section.jsx`
+- `src/pages/services/service-card.jsx`
+- `src/pages/services/consulting-card.jsx`
+- `src/pages/services/services-data.js`: lista e identificadores dos serviços, também usados pelo agendamento
+
+**Pedro Henrique**
+
+- `src/pages/booking/booking-dialog.jsx`
+- Novos arquivos do formulário e da validação, em `src/pages/booking/`
+
+**Robson**
+
+- `src/pages/location/location-section.jsx`
+- `src/pages/location/address-data.js`
+- `src/pages/contact/contact-section.jsx`
+- Título e descrição do site para SEO, em `index.html`, combinando com Anderson
+
+**Todos**
+
+- `src/assets/`: imagens de cada seção
+- `src/utils/`: funções auxiliares compartilhadas
+
+Para mudar um arquivo de outra área, avise o responsável antes.
+
 ## 4. Cronograma de execução
 
 Proposta original da conversa, com prazo final em 10/12/2026. Datas mantidas para registro histórico; o andamento atual não foi verificado.
