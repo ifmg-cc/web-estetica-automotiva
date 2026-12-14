@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = '5511999999999'
+export const WHATSAPP_NUMBER = '553199232165'
 
 /**
  * Evento disparado ao escolher um serviço no catálogo.
