@@ -35,8 +35,8 @@ const slides = [
 ]
 
 export default function AboutSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const slide = slides[activeIndex]
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
+  const activeSlide = slides[activeSlideIndex]
 
   return (
     <section
@@ -49,22 +49,21 @@ export default function AboutSection() {
 
       <div id="sobre-slide" aria-live="polite" className="mt-5 grid gap-5 md:grid-cols-2 md:items-center lg:gap-8">
         <img
-          key={slide.image}
-          src={slide.image}
-          alt={slide.alt}
+          src={activeSlide.image}
+          alt={activeSlide.alt}
           width={960}
           height={720}
-          loading={activeIndex === 0 ? 'lazy' : 'eager'}
+          loading="lazy"
           className="aspect-4/3 w-full rounded-xl object-cover saturate-75"
         />
 
         <div className="min-w-0">
-          <h3 className="font-display text-xl font-bold sm:text-2xl">{slide.title}</h3>
-          <p className="mt-3 max-w-prose leading-relaxed text-imperial-muted">{slide.description}</p>
+          <h3 className="font-display text-xl font-bold sm:text-2xl">{activeSlide.title}</h3>
+          <p className="mt-3 max-w-prose leading-relaxed text-imperial-muted">{activeSlide.description}</p>
 
-          {slide.details && (
+          {activeSlide.details && (
             <dl className="mt-4 divide-y divide-imperial-border">
-              {slide.details.map(({ label, text }) => (
+              {activeSlide.details.map(({ label, text }) => (
                 <div key={label} className="py-2.5">
                   <dt className="font-semibold text-imperial-gold">{label}</dt>
                   <dd className="mt-1 text-sm text-imperial-muted">{text}</dd>
@@ -78,11 +77,11 @@ export default function AboutSection() {
       <div className="mt-5 border-t border-imperial-border pt-4">
         <CarouselControls
           slides={slides}
-          activeIndex={activeIndex}
-          onSelect={setActiveIndex}
+          activeSlideIndex={activeSlideIndex}
+          onSelectSlide={setActiveSlideIndex}
           targetId="sobre-slide"
           label="Navegar pelo Sobre nós"
-          showPosition
+          showArrows={false}
         />
       </div>
     </section>

@@ -31,9 +31,18 @@ const slides = [
 const actionStyle = 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-imperial-gold px-4 py-2.5 font-semibold text-imperial-bg hover:bg-imperial-gold-light motion-safe:transition-colors'
 
 export default function Hero({ onOpenBooking }) {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const slide = slides[activeIndex]
-  const canBookService = slide.serviceId && onOpenBooking
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0)
+  const activeSlide = slides[activeSlideIndex]
+  const isFirstSlide = activeSlideIndex === 0
+  const canBookService = activeSlide.serviceId && onOpenBooking
+
+  function bookSelectedService() {
+    onOpenBooking(activeSlide.serviceId)
+  }
+
+  function bookWithoutPreselection() {
+    onOpenBooking()
+  }
 
   return (
     <section
@@ -44,12 +53,11 @@ export default function Hero({ onOpenBooking }) {
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-60 sm:inset-0 sm:h-full">
         <img
-          key={slide.image}
-          src={slide.image}
+          src={activeSlide.image}
           alt=""
           width={1600}
           height={900}
-          fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+          fetchPriority={isFirstSlide ? 'high' : 'auto'}
           className="size-full object-cover object-right brightness-90 saturate-75 sm:object-center"
         />
         <div
@@ -65,16 +73,16 @@ export default function Hero({ onOpenBooking }) {
           className="w-full max-w-lg rounded-xl border border-imperial-gold/40 bg-imperial-bg/90 p-5 sm:p-6"
         >
           <p className="mb-2 text-xs font-semibold tracking-wide text-imperial-gold uppercase">
-            {slide.label}
+            {activeSlide.label}
           </p>
           <h1 className="text-2xl leading-tight tracking-tight text-balance max-[360px]:text-xl sm:text-4xl lg:text-5xl">
-            {slide.title}
+            {activeSlide.title}
           </h1>
-          <p className="mt-3 leading-relaxed text-imperial-muted">{slide.description}</p>
+          <p className="mt-3 leading-relaxed text-imperial-muted">{activeSlide.description}</p>
 
           <div className="mt-5 flex flex-wrap gap-3">
             {canBookService ? (
-              <button type="button" className={`${actionStyle} cursor-pointer`} onClick={() => onOpenBooking(slide.serviceId)}>
+              <button type="button" className={`${actionStyle} cursor-pointer`} onClick={bookSelectedService}>
                 Agendar este serviço
                 <CalendarDays aria-hidden="true" size={18} strokeWidth={1.75} />
               </button>
@@ -84,10 +92,10 @@ export default function Hero({ onOpenBooking }) {
                 <ArrowDown aria-hidden="true" size={18} strokeWidth={1.75} />
               </a>
             )}
-            {activeIndex === 0 && onOpenBooking && (
+            {isFirstSlide && onOpenBooking && (
               <button
                 type="button"
-                onClick={() => onOpenBooking()}
+                onClick={bookWithoutPreselection}
                 className="min-h-11 cursor-pointer rounded-lg border border-imperial-gold/50 px-4 py-2.5 font-semibold text-imperial-gold hover:border-imperial-gold hover:text-imperial-gold-light"
               >
                 Agendar agora
@@ -98,8 +106,8 @@ export default function Hero({ onOpenBooking }) {
 
         <CarouselControls
           slides={slides}
-          activeIndex={activeIndex}
-          onSelect={setActiveIndex}
+          activeSlideIndex={activeSlideIndex}
+          onSelectSlide={setActiveSlideIndex}
           targetId="hero-slide"
           label="Navegar pelos destaques"
         />
