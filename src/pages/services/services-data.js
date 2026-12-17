@@ -14,6 +14,10 @@ export const SERVICE_SELECT_EVENT = 'imperial:service-selected'
 export const PRICES_NOTE =
   'Os valores e tempos são uma média: dependem muito do estado de sujeira do carro e dos cuidados que cada caso exige.'
 
+export const BOOKING_OPEN_EVENT = 'imperial:booking-open'
+
+export const SERVICE_ADDED_EVENT = 'imperial:service-added'
+
 export const services = [
   {
     id: 'lavagem-tradicional',
@@ -97,4 +101,10 @@ export function announceServiceSelected(service) {
       detail: service,
     }),
   )
+}
+
+export function announceBookingOpen() {
+  if (typeof window === 'undefined') return
+
+  window.dispatchEvent(new Event(BOOKING_OPEN_EVENT))
 }
