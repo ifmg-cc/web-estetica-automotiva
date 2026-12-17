@@ -3,11 +3,11 @@ import {
   Car,
   Clock,
   Droplet,
-  MessageCircle,
   Shield,
   Sparkles,
   SprayCan,
 } from 'lucide-react'
+import whatsappIcon from '../../assets/whatsapp.svg'
 import { serviceWhatsappUrl } from './services-data.js'
 
 const SERVICE_ICONS = {
@@ -109,7 +109,7 @@ export default function ServiceCard({ service, isSelected, onSelect }) {
           aria-label={`Contatar no WhatsApp sobre ${service.name}`}
           className="inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-md bg-[#25d366] text-[#052e16] transition-opacity duration-150 hover:opacity-90"
         >
-          <MessageCircle className="size-5" aria-hidden="true" />
+          <img src={whatsappIcon} alt="" className="size-5" />
         </a>
       </footer>
     </article>
