@@ -22,49 +22,38 @@ export default function BookingDialog() {
   const [isOpen, setIsOpen] = useState(false)
   const [currentStep, setCurrentStep] = useState('form')
   const [selectedServices, setSelectedServices] = useState([])
-  const previousServices = useRef([])
-
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     vehicle: '',
     plate: '',
   })
-
   const [validationErrors, setValidationErrors] = useState({})
+  const previousServices = useRef([])
 
   const total = selectedServices.reduce((sum, service) => {
-    return sum + getServicePrice(service.price)
+    return sum + getServicePrice(service.selectedVariant.price)
   }, 0)
 
-  // Detecta quando um novo serviço é adicionado
   useEffect(() => {
-    const addedService = selectedServices.find(
-      (service) =>
-        !previousServices.current.some(
-          (previous) => previous.id === service.id
-        )
+    const addedService = selectedServices.find((service) =>
+      !previousServices.current.some((previous) => previous.id === service.id)
     )
+    previousServices.current = selectedServices
 
     if (addedService) {
-      window.dispatchEvent(
-        new CustomEvent(SERVICE_ADDED_EVENT, {
-          detail: addedService,
-        })
-      )
+      window.dispatchEvent(new CustomEvent(SERVICE_ADDED_EVENT, { detail: addedService }))
     }
-
-    previousServices.current = selectedServices
   }, [selectedServices])
 
   // Escuta os eventos enviados pelo catálogo de serviços
   useEffect(() => {
     function handleServiceSelected(event) {
-      const service = event.detail
+      const { id, name, variants } = event.detail
 
       setSelectedServices((currentServices) => {
         const alreadySelected = currentServices.some(
-          (item) => item.id === service.id
+          (item) => item.id === id
         )
 
         if (alreadySelected) return currentServices
@@ -72,7 +61,10 @@ export default function BookingDialog() {
         return [
           ...currentServices,
           {
-            ...service,
+            id,
+            name,
+            variants,
+            selectedVariant: variants[0],
             date: '',
             time: '',
           },
@@ -124,6 +116,19 @@ export default function BookingDialog() {
     )
   }
 
+  function handleServiceVariantChange(serviceId, variantLabel) {
+    setValidationErrors({})
+
+    setSelectedServices((currentServices) =>
+      currentServices.map((service) => {
+        if (service.id !== serviceId) return service
+
+        const selectedVariant = service.variants.find((variant) => variant.label === variantLabel)
+        return selectedVariant ? { ...service, selectedVariant } : service
+      })
+    )
+  }
+
   // Atualiza os dados pessoais ou do veículo
   function handleFormChange(field, value) {
     setValidationErrors({})
@@ -170,11 +175,13 @@ export default function BookingDialog() {
   function handleConfirmBooking() {
     const servicesMessage = selectedServices
       .map((service, index) => {
+        const { label, duration, price } = service.selectedVariant
         return `${index + 1}. ${service.name}
+Opção: ${label}
 Data: ${formatDate(service.date)}
 Horário: ${service.time}
-Duração: ${service.duration}
-Valor: ${service.price}`
+Duração: ${duration}
+Valor: ${price}`
       })
       .join('\n\n')
 
@@ -249,6 +256,7 @@ Aguardo a confirmação da disponibilidade. Obrigado!`
                   formData={formData}
                   validationErrors={validationErrors}
                   onScheduleChange={handleServiceScheduleChange}
+                  onVariantChange={handleServiceVariantChange}
                   onFormChange={handleFormChange}
                   onRemoveService={handleRemoveService}
                 />

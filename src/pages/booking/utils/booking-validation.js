@@ -81,7 +81,7 @@ export function validateBooking(formData, selectedServices) {
         const startTime = timeToMinutes(service.time)
         const openingTime = timeToMinutes(businessHours.open)
         const lastStartTime = timeToMinutes(businessHours.lastStart)
-        const duration = Number.parseInt(service.duration, 10)
+        const duration = service.selectedVariant.durationMinutes
 
         if (startTime < openingTime) {
             errors[`${errorKey}-time`] =

@@ -21,5 +21,5 @@ export function formatCurrency(value) {
 }
 
 export function getServicePrice(price) {
-    return Number(price.replace('R$', '').trim())
+    return Number(price.replace('R$', '').replaceAll('.', '').replace(',', '.').trim())
 }

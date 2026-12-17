@@ -1,4 +1,5 @@
-import { Headset, MessageCircle } from 'lucide-react'
+import { Headset } from 'lucide-react'
+import whatsappIcon from '../../assets/whatsapp.svg'
 import { consultingWhatsappUrl } from './services-data.js'
 
 export default function ConsultingCard() {
@@ -30,7 +31,7 @@ export default function ConsultingCard() {
         rel="noopener noreferrer"
         className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#25d366] px-4 py-3 text-sm font-semibold text-[#052e16] transition-opacity duration-150 hover:opacity-90"
       >
-        <MessageCircle className="size-4" aria-hidden="true" />
+        <img src={whatsappIcon} alt="" className="size-4" />
         <span>Falar no WhatsApp</span>
       </a>
     </article>
