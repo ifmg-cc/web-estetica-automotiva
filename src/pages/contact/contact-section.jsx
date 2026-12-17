@@ -38,7 +38,7 @@ const contacts = [
 
 export default function ContactSection() {
   return (
-    <section aria-labelledby="contact-title">
+    <section id="contato" aria-labelledby="contact-title">
       <h2 id="contact-title">Contato</h2>
       <p className="mt-2 text-imperial-muted">
         Fale com a gente pelo canal que preferir.
