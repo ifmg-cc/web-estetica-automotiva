@@ -11,13 +11,7 @@ import {
 } from './services-data.js'
 
 export default function ServicesSection() {
-  const [selectedServiceId, setSelectedServiceId] = useState(null)
   const [notification, setNotification] = useState('')
-
-  function handleSelect(service) {
-    setSelectedServiceId(service.id)
-    announceServiceSelected(service)
-  }
 
   useEffect(() => {
     function handleServiceAdded(event) {
@@ -108,8 +102,7 @@ export default function ServicesSection() {
           <ServiceCard
             key={service.id}
             service={service}
-            isSelected={service.id === selectedServiceId}
-            onSelect={handleSelect}
+            onSelect={announceServiceSelected}
           />
         ))}
 

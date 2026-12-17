@@ -18,7 +18,7 @@ const SERVICE_ICONS = {
   spray: SprayCan,
 }
 
-export default function ServiceCard({ service, isSelected, onSelect }) {
+export default function ServiceCard({ service, onSelect }) {
   const Icon = SERVICE_ICONS[service.icon] ?? Sparkles
   const startingVariant = service.variants[0]
   const startingDuration = startingVariant.duration.replace(/^\+/, '')
@@ -26,11 +26,7 @@ export default function ServiceCard({ service, isSelected, onSelect }) {
   return (
     <article
       data-service-card={service.name}
-      className={`group flex h-full flex-col justify-between overflow-hidden rounded-lg border bg-imperial-surface/80 backdrop-blur-md transition-colors duration-150 ${
-        isSelected
-          ? 'border-imperial-gold ring-1 ring-imperial-gold/50'
-          : 'border-imperial-border/60 hover:border-imperial-gold/70'
-      }`}
+      className="group flex h-full flex-col justify-between overflow-hidden rounded-lg border border-imperial-border/60 bg-imperial-surface/80 backdrop-blur-md transition-colors duration-150 hover:border-imperial-gold/70"
     >
       <div>
         <div className="relative h-52 w-full overflow-hidden bg-imperial-bg">
@@ -96,7 +92,6 @@ export default function ServiceCard({ service, isSelected, onSelect }) {
         <button
           type="button"
           onClick={() => onSelect(service)}
-          aria-pressed={isSelected}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-imperial-gold px-4 py-3 text-sm font-semibold text-[#1a1400] transition-colors duration-150 hover:bg-imperial-gold-light"
         >
           <CalendarCheck className="size-4" aria-hidden="true" />
