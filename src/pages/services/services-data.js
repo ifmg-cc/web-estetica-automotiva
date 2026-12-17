@@ -22,7 +22,6 @@ export const PRICES_NOTE =
   'Os valores e tempos são uma média: dependem muito do estado de sujeira do carro e dos cuidados que cada caso exige.'
 
 export const BOOKING_OPEN_EVENT = 'imperial:booking-open'
-
 export const SERVICE_ADDED_EVENT = 'imperial:service-added'
 
 export const services = [
@@ -35,9 +34,9 @@ export const services = [
     description:
       'Lavagem externa com snow foam, rodas e caixa de rodas, aspiração interna, limpeza antibactericida, hidratação de plásticos, borrachas e couros e selante de pneus.',
     variants: [
-      { label: 'Hatch', price: 'R$ 60,00', duration: '1h' },
-      { label: 'Sedan', price: 'R$ 80,00', duration: '2h' },
-      { label: 'SUV', price: 'R$ 100,00', duration: '3h' },
+      { label: 'Hatch', price: 'R$ 60,00', duration: '1h', durationMinutes: 60 },
+      { label: 'Sedan', price: 'R$ 80,00', duration: '2h', durationMinutes: 120 },
+      { label: 'SUV', price: 'R$ 100,00', duration: '3h', durationMinutes: 180 },
     ],
   },
   {
@@ -49,9 +48,9 @@ export const services = [
     description:
       'Detalhamento completo com pincéis de cerdas naturais em emblemas, frestas e caixas de roda, com proteção de pintura em cera.',
     variants: [
-      { label: 'Hatch', price: 'R$ 100,00', duration: '1h30' },
-      { label: 'Sedan', price: 'R$ 140,00', duration: '2h30' },
-      { label: 'SUV', price: 'R$ 180,00', duration: '3h a 3h30' },
+      { label: 'Hatch', price: 'R$ 100,00', duration: '1h30', durationMinutes: 90 },
+      { label: 'Sedan', price: 'R$ 140,00', duration: '2h30', durationMinutes: 150 },
+      { label: 'SUV', price: 'R$ 180,00', duration: '3h a 3h30', durationMinutes: 210 },
     ],
   },
   {
@@ -63,9 +62,9 @@ export const services = [
     description:
       'Lavagem externa com snow foam, lavagem das rodas e caixa de roda, secagem do veículo e selante de pneus.',
     variants: [
-      { label: 'Hatch', price: 'R$ 30,00', duration: '30 min' },
-      { label: 'Sedan', price: 'R$ 50,00', duration: '45 min' },
-      { label: 'SUV', price: 'R$ 70,00', duration: '1h' },
+      { label: 'Hatch', price: 'R$ 30,00', duration: '30 min', durationMinutes: 30 },
+      { label: 'Sedan', price: 'R$ 50,00', duration: '45 min', durationMinutes: 45 },
+      { label: 'SUV', price: 'R$ 70,00', duration: '1h', durationMinutes: 60 },
     ],
   },
   {
@@ -77,8 +76,8 @@ export const services = [
     description:
       'Lavagem externa com snow foam e pincel, limpeza antibactericida, remoção de chuva ácida e aplicação de cristalizador em vidros originais.',
     variants: [
-      { label: 'Parabrisa', price: 'R$ 30,00', duration: '+25 min' },
-      { label: 'Completa', price: 'R$ 60,00', duration: '+40 min' },
+      { label: 'Parabrisa', price: 'R$ 30,00', duration: '+25 min', durationMinutes: 25 },
+      { label: 'Completa', price: 'R$ 60,00', duration: '+40 min', durationMinutes: 40 },
     ],
   },
   {
@@ -90,8 +89,8 @@ export const services = [
     description:
       'Aplicação de cristalizador nos vidros originais, criando uma camada protetora que repele a água e facilita a limpeza no dia a dia.',
     variants: [
-      { label: 'Parabrisa', price: 'R$ 60,00', duration: '+20 min' },
-      { label: 'Completa', price: 'R$ 120,00', duration: '+35 min' },
+      { label: 'Parabrisa', price: 'R$ 60,00', duration: '+20 min', durationMinutes: 20 },
+      { label: 'Completa', price: 'R$ 120,00', duration: '+35 min', durationMinutes: 35 },
     ],
   },
 ]

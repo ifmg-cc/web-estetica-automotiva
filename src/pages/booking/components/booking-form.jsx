@@ -6,6 +6,7 @@ export default function BookingForm({
     formData,
     validationErrors,
     onScheduleChange,
+    onVariantChange,
     onFormChange,
     onRemoveService,
 }) {
@@ -41,6 +42,7 @@ export default function BookingForm({
                                 errors={validationErrors}
                                 minDate={getTodayLocalDate()}
                                 onScheduleChange={onScheduleChange}
+                                onVariantChange={onVariantChange}
                                 onRemove={onRemoveService}
                             />
                         ))}

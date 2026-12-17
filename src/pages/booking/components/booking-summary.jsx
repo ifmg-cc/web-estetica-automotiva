@@ -31,7 +31,7 @@ export default function BookingSummary({
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <p className="font-medium text-imperial-text">
-                                        {service.name}
+                                        {service.name} · {service.selectedVariant.label}
                                     </p>
 
                                     <p className="mt-1 text-sm text-imperial-muted">
@@ -39,12 +39,12 @@ export default function BookingSummary({
                                     </p>
 
                                     <p className="mt-1 text-xs text-imperial-muted">
-                                        Duração: {service.duration}
+                                        Duração: {service.selectedVariant.duration}
                                     </p>
                                 </div>
 
                                 <p className="shrink-0 font-medium text-imperial-text">
-                                    {formatCurrency(getServicePrice(service.price))}
+                                    {formatCurrency(getServicePrice(service.selectedVariant.price))}
                                 </p>
                             </div>
                         </div>
