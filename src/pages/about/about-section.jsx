@@ -3,6 +3,7 @@ import CarouselControls from '../../components/carousel-controls.jsx'
 import studioImage from '../../assets/sobre-estudio.jpg'
 import valuesImage from '../../assets/sobre-cuidado.jpg'
 import serviceImage from '../../assets/sobre-atendimento.jpg'
+import { ADDRESS } from '../location/address-data.js'
 
 const slides = [
   {
@@ -29,7 +30,7 @@ const slides = [
     alt: 'Carro escuro fotografado de lado em uma oficina',
     details: [
       { label: 'Sarzedo · Quintas da Jangada', text: 'Rua Maria Antônia de Jesus, 3 – MG' },
-      { label: 'Barreiro · Santa Helena', text: 'Rua Mário Rocha Castro, 162 – MG' },
+      { label: `${ADDRESS.district} · ${ADDRESS.city}`, text: `${ADDRESS.street} · CEP ${ADDRESS.zip}` },
     ],
   },
 ]

@@ -1,4 +1,6 @@
-export const WHATSAPP_NUMBER = '5531992322165'
+import { WHATSAPP_URL } from '../contact/contact-data.js'
+
+export { WHATSAPP_NUMBER } from '../contact/contact-data.js'
 
 /**
  * Evento disparado ao escolher um serviço no catálogo.
@@ -80,7 +82,7 @@ export const services = [
 ]
 
 export function whatsappUrl(message) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
 }
 
 export function serviceWhatsappUrl(service) {
