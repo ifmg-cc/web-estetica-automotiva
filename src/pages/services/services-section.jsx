@@ -1,10 +1,11 @@
-
 import { useState, useEffect } from 'react'
+import { Info } from 'lucide-react'
 import ConsultingCard from './consulting-card.jsx'
 import ServiceCard from './service-card.jsx'
 import {
   announceServiceSelected,
   announceBookingOpen,
+  PRICES_NOTE,
   SERVICE_ADDED_EVENT,
   services,
 } from './services-data.js'
@@ -114,6 +115,13 @@ export default function ServicesSection() {
 
         <ConsultingCard />
       </div>
+
+      <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-imperial-muted text-pretty">
+        <Info className="mt-0.5 size-4 shrink-0 text-imperial-gold" aria-hidden="true" />
+        <span>
+          <strong className="font-semibold text-imperial-text">Observação:</strong> {PRICES_NOTE}
+        </span>
+      </p>
     </section>
   )
 }

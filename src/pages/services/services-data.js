@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = '553199232165'
+export const WHATSAPP_NUMBER = '5531992322165'
 
 /**
  * Evento disparado ao escolher um serviço no catálogo.
@@ -6,6 +6,13 @@ export const WHATSAPP_NUMBER = '553199232165'
  * permitindo que a seção de agendamento sincronize o formulário.
  */
 export const SERVICE_SELECT_EVENT = 'imperial:service-selected'
+
+/**
+ * Valores e tempos são uma média: dependem muito do estado de sujeira
+ * do veículo e dos cuidados necessários em cada caso.
+ */
+export const PRICES_NOTE =
+  'Os valores e tempos são uma média: dependem muito do estado de sujeira do carro e dos cuidados que cada caso exige.'
 
 export const BOOKING_OPEN_EVENT = 'imperial:booking-open'
 
@@ -15,47 +22,60 @@ export const services = [
   {
     id: 'lavagem-tradicional',
     name: 'Lavagem tradicional',
-    price: 'R$ 90',
-    duration: '60 min',
     icon: 'car',
     description:
-      'Pré-lavagem com snow foam pH neutro, limpeza de rodas, aspiração interna completa e secagem em microfibra macia.',
+      'Lavagem externa com snow foam, rodas e caixa de rodas, aspiração interna, limpeza antibactericida, hidratação de plásticos, borrachas e couros e selante de pneus.',
+    variants: [
+      { label: 'Hatch', price: 'R$ 60,00', duration: '1h' },
+      { label: 'Sedan', price: 'R$ 80,00', duration: '2h' },
+      { label: 'SUV', price: 'R$ 100,00', duration: '3h' },
+    ],
   },
   {
     id: 'lavagem-detalhada',
     name: 'Lavagem detalhada',
-    price: 'R$ 220',
-    duration: '150 min',
     icon: 'sparkles',
     description:
-      'Detalhamento completo com pincéis de cerdas naturais em emblemas, frestas, caixas de roda e proteção de pintura em cera.',
+      'Detalhamento completo com pincéis de cerdas naturais em emblemas, frestas e caixas de roda, com proteção de pintura em cera.',
+    variants: [
+      { label: 'Hatch', price: 'R$ 100,00', duration: '1h30' },
+      { label: 'Sedan', price: 'R$ 140,00', duration: '2h30' },
+      { label: 'SUV', price: 'R$ 180,00', duration: '3h a 3h30' },
+    ],
   },
   {
     id: 'ducha',
     name: 'Ducha',
-    price: 'R$ 45',
-    duration: '25 min',
     icon: 'droplet',
     description:
-      'Enxágue técnico de alta pressão para remoção rápida de poeira e resíduos leves, com secagem segura sem atrito.',
+      'Lavagem externa com snow foam, lavagem das rodas e caixa de roda, secagem do veículo e selante de pneus.',
+    variants: [
+      { label: 'Hatch', price: 'R$ 30,00', duration: '30 min' },
+      { label: 'Sedan', price: 'R$ 50,00', duration: '45 min' },
+      { label: 'SUV', price: 'R$ 70,00', duration: '1h' },
+    ],
   },
   {
     id: 'descontaminacao-de-vidros',
     name: 'Descontaminação de vidros',
-    price: 'R$ 140',
-    duration: '75 min',
     icon: 'shield',
     description:
-      'Remoção profunda de oleosidade, névoa de tinta e incrustações minerais, devolvendo transparência e repelência à água.',
+      'Lavagem externa com snow foam e pincel, limpeza antibactericida, remoção de chuva ácida e aplicação de cristalizador em vidros originais.',
+    variants: [
+      { label: 'Parabrisa', price: 'R$ 30,00', duration: '+25 min' },
+      { label: 'Completa', price: 'R$ 60,00', duration: '+40 min' },
+    ],
   },
   {
-    id: 'remocao-de-chuva-acida',
-    name: 'Remoção de chuva ácida',
-    price: 'R$ 160',
-    duration: '90 min',
+    id: 'cristalizacao-de-vidros',
+    name: 'Cristalização de vidros',
     icon: 'spray',
     description:
-      'Tratamento técnico para eliminar marcas calcificadas de chuva ácida e água dura nos vidros sem agredir borrachas.',
+      'Aplicação de cristalizador nos vidros originais, criando uma camada protetora que repele a água e facilita a limpeza no dia a dia.',
+    variants: [
+      { label: 'Parabrisa', price: 'R$ 60,00', duration: '+20 min' },
+      { label: 'Completa', price: 'R$ 120,00', duration: '+35 min' },
+    ],
   },
 ]
 
