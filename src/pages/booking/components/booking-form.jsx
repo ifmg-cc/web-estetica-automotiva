@@ -18,7 +18,7 @@ export default function BookingForm({
                         Serviços selecionados
                     </h3>
 
-                    <span className="rounded-full bg-imperial-gold/10 px-3 py-1 text-xs font-medium text-imperial-gold">
+                    <span aria-live="polite" className="rounded-full bg-imperial-gold/10 px-3 py-1 text-xs font-medium text-imperial-gold">
                         {selectedServices.length} serviço(s)
                     </span>
                 </div>
@@ -28,9 +28,8 @@ export default function BookingForm({
                         <p className="font-medium text-imperial-text">
                             Nenhum serviço selecionado
                         </p>
-
                         <p className="mt-1 text-sm text-imperial-muted">
-                            Feche esta janela e escolha os serviços desejados no catálogo.
+                            Feche esta janela e escolha os serviços no catálogo.
                         </p>
                     </div>
                 ) : (

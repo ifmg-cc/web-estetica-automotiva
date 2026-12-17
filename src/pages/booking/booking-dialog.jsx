@@ -22,39 +22,28 @@ export default function BookingDialog() {
   const [isOpen, setIsOpen] = useState(false)
   const [currentStep, setCurrentStep] = useState('form')
   const [selectedServices, setSelectedServices] = useState([])
-  const previousServices = useRef([])
-
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     vehicle: '',
     plate: '',
   })
-
   const [validationErrors, setValidationErrors] = useState({})
+  const previousServices = useRef([])
 
   const total = selectedServices.reduce((sum, service) => {
     return sum + getServicePrice(service.selectedVariant.price)
   }, 0)
 
-  // Detecta quando um novo serviço é adicionado
   useEffect(() => {
-    const addedService = selectedServices.find(
-      (service) =>
-        !previousServices.current.some(
-          (previous) => previous.id === service.id
-        )
+    const addedService = selectedServices.find((service) =>
+      !previousServices.current.some((previous) => previous.id === service.id)
     )
+    previousServices.current = selectedServices
 
     if (addedService) {
-      window.dispatchEvent(
-        new CustomEvent(SERVICE_ADDED_EVENT, {
-          detail: addedService,
-        })
-      )
+      window.dispatchEvent(new CustomEvent(SERVICE_ADDED_EVENT, { detail: addedService }))
     }
-
-    previousServices.current = selectedServices
   }, [selectedServices])
 
   // Escuta os eventos enviados pelo catálogo de serviços

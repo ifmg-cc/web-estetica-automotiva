@@ -95,7 +95,7 @@ export default function ServiceCard({ service, onSelect }) {
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-imperial-gold px-4 py-3 text-sm font-semibold text-[#1a1400] transition-colors duration-150 hover:bg-imperial-gold-light"
         >
           <CalendarCheck className="size-4" aria-hidden="true" />
-          <span>Agendar este serviço</span>
+          <span>Selecionar este serviço</span>
         </button>
         <a
           href={serviceWhatsappUrl(service)}

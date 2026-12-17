@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
-import { Info } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Check, Info } from 'lucide-react'
 import ConsultingCard from './consulting-card.jsx'
 import ServiceCard from './service-card.jsx'
 import {
   announceServiceSelected,
   announceBookingOpen,
+  BOOKING_OPEN_EVENT,
   PRICES_NOTE,
   SERVICE_ADDED_EVENT,
   services,
@@ -14,26 +15,28 @@ export default function ServicesSection() {
   const [notification, setNotification] = useState('')
 
   useEffect(() => {
-    function handleServiceAdded(event) {
-      setNotification(`${event.detail.name} adicionado aos agendamentos!`)
+    let notificationTimeout
+
+    function clearNotification() {
+      window.clearTimeout(notificationTimeout)
+      setNotification('')
     }
 
-    window.addEventListener(SERVICE_ADDED_EVENT, handleServiceAdded)
+    function showServiceAdded(event) {
+      window.clearTimeout(notificationTimeout)
+      setNotification(`Serviço “${event.detail.name}” adicionado aos agendamentos.`)
+      notificationTimeout = window.setTimeout(clearNotification, 3000)
+    }
+
+    window.addEventListener(SERVICE_ADDED_EVENT, showServiceAdded)
+    window.addEventListener(BOOKING_OPEN_EVENT, clearNotification)
 
     return () => {
-      window.removeEventListener(SERVICE_ADDED_EVENT, handleServiceAdded)
+      window.clearTimeout(notificationTimeout)
+      window.removeEventListener(SERVICE_ADDED_EVENT, showServiceAdded)
+      window.removeEventListener(BOOKING_OPEN_EVENT, clearNotification)
     }
   }, [])
-
-  useEffect(() => {
-    if (!notification) return
-
-    const timeoutId = setTimeout(() => {
-      setNotification('')
-    }, 3000)
-
-    return () => clearTimeout(timeoutId)
-  }, [notification])
 
   function handleBookingOpen() {
     announceBookingOpen()
@@ -53,11 +56,10 @@ export default function ServicesSection() {
         </div>
 
         <p className="max-w-md text-sm leading-relaxed text-imperial-muted text-pretty">
-          Clique em{' '}
+          Escolha um ou mais serviços e abra{' '}
           <strong className="font-semibold text-imperial-text">
-            Agendar este serviço
-          </strong>{' '}
-          para preencher automaticamente o formulário ou fale direto no WhatsApp.
+            Ver agendamentos
+          </strong> para informar as datas e os horários.
         </p>
       </div>
 
@@ -77,7 +79,7 @@ export default function ServicesSection() {
             </h3>
 
             <p className="mt-1 text-sm text-imperial-muted">
-              Confira os serviços selecionados e continue seu agendamento.
+              Abra o formulário com os serviços selecionados.
             </p>
           </div>
         </div>
@@ -87,15 +89,14 @@ export default function ServicesSection() {
         </span>
       </button>
 
-      {notification && (
-        <div
-          role="status"
-          className="mb-6 flex items-center gap-3 rounded-lg border border-imperial-gold/40 bg-imperial-gold/10 p-3 text-sm text-imperial-text"
-        >
-          <span className="text-imperial-gold">✓</span>
-          {notification}
-        </div>
-      )}
+      <div role="status">
+        {notification && (
+          <p className="mb-6 flex items-center gap-3 rounded-lg border border-imperial-gold/40 bg-imperial-gold/10 p-3 text-sm text-imperial-text">
+            <Check className="size-4 shrink-0 text-imperial-gold" aria-hidden="true" />
+            {notification}
+          </p>
+        )}
+      </div>
 
       <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
