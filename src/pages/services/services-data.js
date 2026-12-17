@@ -1,3 +1,8 @@
+import traditionalWashImage from '../../assets/servico-lavagem-tradicional.png'
+import detailedWashImage from '../../assets/servico-lavagem-detalhada.png'
+import pressureWashImage from '../../assets/servico-ducha.png'
+import glassDecontaminationImage from '../../assets/servico-descontaminacao-de-vidros.png'
+import glassCoatingImage from '../../assets/servico-cristalizacao-de-vidros.png'
 import { WHATSAPP_URL } from '../contact/contact-data.js'
 
 export { WHATSAPP_NUMBER } from '../contact/contact-data.js'
@@ -25,6 +30,8 @@ export const services = [
     id: 'lavagem-tradicional',
     name: 'Lavagem tradicional',
     icon: 'car',
+    image: traditionalWashImage,
+    imageAlt: 'SUV preto coberto de espuma durante a lavagem',
     description:
       'Lavagem externa com snow foam, rodas e caixa de rodas, aspiração interna, limpeza antibactericida, hidratação de plásticos, borrachas e couros e selante de pneus.',
     variants: [
@@ -37,6 +44,8 @@ export const services = [
     id: 'lavagem-detalhada',
     name: 'Lavagem detalhada',
     icon: 'sparkles',
+    image: detailedWashImage,
+    imageAlt: 'Aspiração do banco dianteiro de um carro',
     description:
       'Detalhamento completo com pincéis de cerdas naturais em emblemas, frestas e caixas de roda, com proteção de pintura em cera.',
     variants: [
@@ -49,6 +58,8 @@ export const services = [
     id: 'ducha',
     name: 'Ducha',
     icon: 'droplet',
+    image: pressureWashImage,
+    imageAlt: 'SUV preto sendo enxaguado com um jato de água',
     description:
       'Lavagem externa com snow foam, lavagem das rodas e caixa de roda, secagem do veículo e selante de pneus.',
     variants: [
@@ -61,6 +72,8 @@ export const services = [
     id: 'descontaminacao-de-vidros',
     name: 'Descontaminação de vidros',
     icon: 'shield',
+    image: glassDecontaminationImage,
+    imageAlt: 'Para-brisa sendo limpo com um aplicador azul e um pano de microfibra',
     description:
       'Lavagem externa com snow foam e pincel, limpeza antibactericida, remoção de chuva ácida e aplicação de cristalizador em vidros originais.',
     variants: [
@@ -72,6 +85,8 @@ export const services = [
     id: 'cristalizacao-de-vidros',
     name: 'Cristalização de vidros',
     icon: 'spray',
+    image: glassCoatingImage,
+    imageAlt: 'Aplicação de cristalizador no para-brisa de um carro',
     description:
       'Aplicação de cristalizador nos vidros originais, criando uma camada protetora que repele a água e facilita a limpeza no dia a dia.',
     variants: [

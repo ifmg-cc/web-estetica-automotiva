@@ -34,14 +34,24 @@ export default function ServiceCard({ service, isSelected, onSelect }) {
     >
       <div>
         <div className="relative h-52 w-full overflow-hidden bg-imperial-bg">
-          {/* Arte visual do serviço. Troque por uma foto local quando houver assets definitivos. */}
-          <div className="absolute inset-0 bg-gradient-to-br from-imperial-gold/20 via-imperial-surface to-imperial-bg" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.28),transparent_60%)]" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex size-16 items-center justify-center rounded-full border border-imperial-gold/30 bg-imperial-gold/10 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
-              <Icon className="size-7 text-imperial-gold" aria-hidden="true" />
-            </span>
-          </div>
+          {service.image ? (
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              loading="lazy"
+              className="size-full object-cover"
+            />
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-br from-imperial-gold/20 via-imperial-surface to-imperial-bg" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.28),transparent_60%)]" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="flex size-16 items-center justify-center rounded-full border border-imperial-gold/30 bg-imperial-gold/10 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+                  <Icon className="size-7 text-imperial-gold" aria-hidden="true" />
+                </span>
+              </div>
+            </>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-imperial-bg/80 via-transparent to-transparent" />
           <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-imperial-gold/40 bg-imperial-bg/85 px-3 py-1 backdrop-blur-md">
             <Clock className="size-4 text-imperial-gold" aria-hidden="true" />
